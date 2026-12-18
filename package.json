@@ -1,0 +1,11 @@
+{
+  "name": "wedding-embroidery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check app.js && node --check data.js"
+  },
+  "description": "Tema undangan embroidery dengan data dummy Indonesia"
+}

@@ -1,0 +1,119 @@
+[
+  {
+    "key": "envelope",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-a350a6ac-a1d6-46d6-bf61-a4420f46ba07.png",
+    "prompt": "Use case: product-mockup. Generate ONE standalone website compositing asset: the FRONT POCKET of a luxurious deep oxblood burgundy wedding envelope, front-on orthographic, wide landscape 3:2. Genuine transparent background. The silhouette is a rectangular bottom and sides, with its top rim forming a very deep V from the two upper corners down to the middle at 45% of the height, leaving the entire space above this V genuinely transparent, so separate invitation cards can be placed BEHIND the pocket. Soft tactile burgundy linen paper, subtle diagonal folded seams and tiny natural shadow within the paper, elegant vintage French stationery, warm ivory light from upper left. Straight-on view with no perspective tilt. Pocket fills 93% of canvas width and bottom 75% height. No back flap, no inserts, no flowers, no wax seal, no words, no lettering, no background, no floor or cast shadow. High fidelity physical material, restrained wine-red #5a1825, fine embroidery texture. This is a separate animated layer of a romantic wedding invitation.",
+    "generator": "image_gen built-in",
+    "role": "independent animated layer",
+    "original": "assets/envelope.png",
+    "webAsset": "assets/envelope.webp"
+  },
+  {
+    "key": "frame",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-d237d0ca-7ed0-44b5-bb21-cb9bc2dfe7f3.png",
+    "prompt": "Use case: product-mockup. One standalone compositing asset for a romantic French embroidered wedding invitation: an ornate tall oval ivory photo frame, empty with a genuinely transparent oval center AND transparent outside. No photo. Front-on orthographic, sculpted handmade warm ivory cotton paper, scalloped decorative silhouette rising in a gentle arched crest, fine embossed beaded piping in two concentric borders, delicate blind-embossed floral embroidery around the wide border, lifelike shallow relief and soft warm light from upper left. Frame fills 90% of portrait 2:3 canvas. Vintage, tactile, luxurious and quiet. Ivory #eee7d8, no gold, no text, no background, no floor, no additional objects. A clean individual layer, edges and opening truly transparent.",
+    "generator": "image_gen built-in",
+    "role": "independent animated layer",
+    "original": "assets/frame.png",
+    "webAsset": "assets/frame.webp"
+  },
+  {
+    "key": "flowers",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-b4de78a2-1434-4082-8489-a0b99b6fe006.png",
+    "prompt": "Use case: product-mockup. ONE isolated cascading floral arrangement for the right side of a vintage burgundy wedding envelope. Portrait 2:3, genuinely transparent background. Two sculptural creamy white calla lilies arching upward, a pair of pale sage green anthurium leaves, small clusters of white hydrangea and delicate white orchids, long trailing green amaranthus hanging down gracefully for the lower third. Natural slightly desaturated sage, warm ivory, botanical realism with gentle hand-painted softness, front-on view, upper-left soft light, high detail, fine clean alpha edges. Arrangement fills canvas without clipping any flowers. No vessel, no ribbon, no words, no background or floor. This is an individual animated layer, not a complete stationery scene.",
+    "generator": "image_gen built-in",
+    "role": "independent animated layer",
+    "original": "assets/flowers.png",
+    "webAsset": "assets/flowers.webp"
+  },
+  {
+    "key": "heart",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-94cfd916-8e0c-4c56-a885-f579d23fc70c.png",
+    "prompt": "Use case: product-mockup. ONE blank heart-shaped ivory lace paper card, genuinely transparent background. Front-on orthographic. A beautiful wide heart silhouette with gentle scalloped lace edge, intricate crocheted ivory embroidery around the top two lobes and full perimeter, dimensional handmade cotton-paper inner panel left blank for a date to be added in HTML. Warm ivory #eee7d8, quiet vintage wedding stationery, soft upper-left studio light, physical paper fibers and raised needlework relief. Square canvas, card occupies 90% of image, balanced symmetrical shape. No lettering, no text, no flowers, no envelope, no background, no floor. Isolated compositing asset.",
+    "generator": "image_gen built-in",
+    "role": "independent animated layer",
+    "original": "assets/heart.png",
+    "webAsset": "assets/heart.webp"
+  },
+  {
+    "key": "seal",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-9a7a56bf-950d-45be-9a7b-a141e1ff7c08.png",
+    "prompt": "Use case: product-mockup. ONE antique ivory oval wax seal for an Indonesian wedding invitation. Genuinely transparent background. Front-on view, vertical oval, warm creamy beeswax #ede2c9, beautiful dimensional embossed single calla lily at upper center and elegantly engraved monogram text exactly \"A & K\" in the lower third. Raised double decorative scalloped rim and fine tiny bead impressions, handmade uneven wax edge, delicate low relief and natural shadows from soft upper-left lighting. Seal occupies 85% of portrait 2:3 canvas. No other text, no ribbons, no background, no floor or scene. Individual compositing asset, understated vintage luxury.",
+    "generator": "image_gen built-in",
+    "role": "independent animated layer",
+    "original": "assets/seal.png",
+    "webAsset": "assets/seal.webp"
+  },
+  {
+    "key": "flap",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-c14212d2-db9f-49f3-b734-7422809e13d7.png",
+    "prompt": "Use case: product-mockup. ONE isolated closed envelope flap for an embroidered wedding invitation, genuine transparent background outside the flap. Wide landscape 3:2 canvas. A large soft triangular oxblood burgundy linen envelope flap, broad horizontal top edge spans full width near canvas top, rounded V-shaped low point at center bottom. The lower two diagonals have rich burgundy crochet lace trim with intricate embroidered scallops, tone-on-tone lace in wine-red #662532 over deep burgundy #501522 paper. Straight-on orthographic, tactile cotton paper, soft upper-left illumination, nuanced shallow shadow, no perspective. No wax seal, no monogram, no words, no inserts, no flowers, no scene or floor. A separate layer intended to rotate upward around its top horizontal edge.",
+    "generator": "image_gen built-in",
+    "role": "independent animated layer",
+    "original": "assets/flap.png",
+    "webAsset": "assets/flap.webp"
+  },
+  {
+    "key": "photo",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-224f5d93-75b1-4ae8-967d-a3ae2db7db7a.png",
+    "prompt": "Use case: photorealistic-natural. Generate a beautiful editorial wedding photograph of a fictional Indonesian couple in their late twenties, groom in black tuxedo and bride in an elegant flowing ivory wedding gown with long veil. Candid romantic moment seen in three-quarter view as they hold hands and look warmly at each other, standing in a lush quiet garden with cypress trees and heritage colonial architecture in Yogyakarta. Warm late afternoon light, analog film grain, muted deep olive greens, burgundy flowers in small bridal bouquet, natural authentic Indonesian faces, fine art wedding photography, tasteful and timeless. Portrait 2:3 composition, the full couple occupies the middle 70% of image with breathing room around their heads and long dress, designed to fit an oval photo frame. No writing, logos, or watermarks.",
+    "generator": "image_gen built-in",
+    "role": "dummy photography",
+    "original": "assets/photo.png",
+    "webAsset": "assets/photo.webp"
+  },
+  {
+    "key": "rose",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-6f9898b2-d681-4ced-84ff-9f490aea11cf.png",
+    "prompt": "Use case: product-mockup. ONE isolated ivory embroidered garden rose with two elegant curved leaves and a short stem, genuine transparent background. Portrait 2:3 composition. Sculptural layered rose petals made from warm ivory silk embroidery and thick cotton paper, refined embossed botanical relief, matching vintage French wedding stationery. All monochrome warm ivory, subtle stitch details, soft light and gentle physical shadows from upper left. Rose at upper third with stem and curved leaves trailing below. No color, no background, no floor, no text, no frame, no envelope. Individual animated layer for the left side of an oval keepsake photo frame.",
+    "generator": "image_gen built-in",
+    "role": "independent animated layer",
+    "original": "assets/rose.png",
+    "webAsset": "assets/rose.webp"
+  },
+  {
+    "key": "photo-detail",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-0e905d31-c38b-4beb-8604-e56fc9179d4e.png",
+    "prompt": "Use case: photorealistic-natural. Editorial fine art wedding photograph, close crop of the hands of a fictional Indonesian bride and groom gently holding each other, bride holding small bouquet of creamy calla lilies and burgundy garden roses, an ivory silk wedding dress, groom wearing a black tuxedo. Faces outside the image. Lush garden in Yogyakarta softly out of focus, warm late afternoon light, muted olive and burgundy palette, tactile analog film quality, romantic and timeless rather than commercial. Portrait 2:3, no text, no logo.",
+    "generator": "image_gen built-in",
+    "role": "dummy photography",
+    "original": "assets/photo-detail.png",
+    "webAsset": "assets/photo-detail.webp"
+  },
+  {
+    "key": "photo-walk",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-810cb0c5-fd38-40ca-b0a9-4128f7169354.png",
+    "prompt": "Use case: photorealistic-natural. Fine art editorial wedding photograph of a fictional Indonesian couple, both in their late twenties, seen from behind walking hand in hand down a romantic cypress-lined heritage garden path in Yogyakarta. The bride wears a flowing ivory wedding dress with a long delicate veil, the groom a black tuxedo. Their full figures occupy the central lower half, sweeping green gardens and warm stone heritage building in the background, soft golden hour afternoon sunlight and subtle film grain, desaturated olive greens, warm ivory and quiet burgundy accents, intimate and graceful. Portrait 2:3, no text, no logos.",
+    "generator": "image_gen built-in",
+    "role": "dummy photography",
+    "original": "assets/photo-walk.png",
+    "webAsset": "assets/photo-walk.webp"
+  },
+  {
+    "key": "dress-burgundy",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-ebe3fdf3-6c5b-416a-a677-774693e4db54.png",
+    "prompt": "Use case: illustration-story. ONE standalone full-length fashion illustration for a refined Indonesian wedding invitation, in the style of elegant hand-painted watercolor and soft gouache fashion plates on vintage stationery. Genuine transparent background. A fictional Indonesian adult guest standing gracefully, front three-quarter view, tall natural proportions, subtle warm tan skin, face only softly suggested without detailed facial features, tasteful evening wedding attire as the focus. Delicate fabric folds, nuanced realistic tailoring, muted colors, softly painted edges, warm upper-left light, no hard outline, no floor or cast shadow, no words, no labels, no props, no background. Portrait 2:3, entire figure and shoes visible, subject fills 90% of canvas height with comfortable margins. This is one of a consistent three-person dress-code set for a burgundy, sage and champagne embroidery wedding theme. Subject: one young adult man with short neatly groomed dark hair, wearing a beautifully tailored deep burgundy two-piece formal suit and matching burgundy trousers, ivory dress shirt and dark burgundy bow tie, polished dark brown formal shoes, relaxed elegant pose with one hand lightly in trouser pocket. Exact main fabric palette: wine burgundy #601f2e. No other figures.",
+    "generator": "image_gen built-in",
+    "role": "individual dress-code fashion illustration",
+    "original": "assets/dress-burgundy.png",
+    "webAsset": "assets/dress-burgundy.webp"
+  },
+  {
+    "key": "dress-sage",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-dba20be4-919f-462f-8244-51aef2cf490c.png",
+    "prompt": "Use case: illustration-story. ONE standalone full-length fashion illustration for a refined Indonesian wedding invitation, in the style of elegant hand-painted watercolor and soft gouache fashion plates on vintage stationery. Genuine transparent background. A fictional Indonesian adult guest standing gracefully, front three-quarter view, tall natural proportions, subtle warm tan skin, face only softly suggested without detailed facial features, tasteful evening wedding attire as the focus. Delicate fabric folds, nuanced realistic tailoring, muted colors, softly painted edges, warm upper-left light, no hard outline, no floor or cast shadow, no words, no labels, no props, no background. Portrait 2:3, entire figure and shoes visible, subject fills 90% of canvas height with comfortable margins. This is one of a consistent three-person dress-code set for a burgundy, sage and champagne embroidery wedding theme. Subject: one young adult woman with dark hair in a loose elegant low bun, wearing a flowing floor-length muted sage green formal evening gown, elegant draped neckline and graceful pleated skirt, understated closed shoes barely visible under the hem, hands resting naturally together. Exact main fabric palette: subdued sage #969678. No bouquet, no wedding veil, no other figures.",
+    "generator": "image_gen built-in",
+    "role": "individual dress-code fashion illustration",
+    "original": "assets/dress-sage.png",
+    "webAsset": "assets/dress-sage.webp"
+  },
+  {
+    "key": "dress-champagne",
+    "source": "C:\\Users\\rania\\.codex\\generated_images\\01a18a8e-c44f-7103-b4b3-78ec0239edf4\\exec-7e9a6cc6-a6bf-457a-a32d-539bc60115df.png",
+    "prompt": "Use case: illustration-story. ONE standalone full-length fashion illustration for a refined Indonesian wedding invitation, in the style of elegant hand-painted watercolor and soft gouache fashion plates on vintage stationery. Genuine transparent background. A fictional Indonesian adult guest standing gracefully, front three-quarter view, tall natural proportions, subtle warm tan skin, face only softly suggested without detailed facial features, tasteful evening wedding attire as the focus. Delicate fabric folds, nuanced realistic tailoring, muted colors, softly painted edges, warm upper-left light, no hard outline, no floor or cast shadow, no words, no labels, no props, no background. Portrait 2:3, entire figure and shoes visible, subject fills 90% of canvas height with comfortable margins. This is one of a consistent three-person dress-code set for a burgundy, sage and champagne embroidery wedding theme. Subject: one young adult woman with dark hair swept back into a soft low chignon, wearing an elegant floor-length champagne formal evening gown, delicate sleeves and a softly draped satin skirt, refined modest eveningwear, understated closed shoes barely visible under the hem, relaxed graceful pose. Exact main fabric palette: warm champagne beige #c9b99a. Not white bridal wear, no bridal veil, no bouquet, no other figures.",
+    "generator": "image_gen built-in",
+    "role": "individual dress-code fashion illustration",
+    "original": "assets/dress-champagne.png",
+    "webAsset": "assets/dress-champagne.webp"
+  }
+]

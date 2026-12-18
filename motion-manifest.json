@@ -1,0 +1,78 @@
+{
+  "reducedMotion": "No transitions, no idle motion; all content remains accessible.",
+  "keepsakeDuration": "1.6s per layer, cubic-bezier(.16,1,.3,1)",
+  "responsive": "Percentage positions preserve composition on mobile and desktop.",
+  "layers": [
+    {
+      "layer": "cover-flap",
+      "depth": 103,
+      "anchor": "50% 16%, physical top crease",
+      "entrance": "positive rotateX 0 to 170deg, lifted 3svh upward toward viewer; no inward rotation",
+      "duration": "1.45s",
+      "mobile": "118vw, capped at 1050px"
+    },
+    {
+      "layer": "envelope-back",
+      "depth": 1,
+      "entrance": "translateY 30px to 0",
+      "delay": "0s"
+    },
+    {
+      "layer": "envelope-front",
+      "asset": "assets/envelope.webp",
+      "depth": 8,
+      "entrance": "translateY 30px to 0",
+      "delay": ".13s"
+    },
+    {
+      "layer": "invitation-card",
+      "depth": 3,
+      "entrance": "translateY 110px, rotate 5deg to rest",
+      "delay": ".45s"
+    },
+    {
+      "layer": "photo-frame",
+      "asset": "assets/frame.webp",
+      "depth": 5,
+      "entrance": "translateY 95px, rotate -8deg to rest",
+      "delay": ".7s"
+    },
+    {
+      "layer": "embroidered-rose",
+      "asset": "assets/rose.webp",
+      "depth": 6,
+      "entrance": "translateX -25px, translateY 20px, rotate -12deg to rest",
+      "delay": ".95s"
+    },
+    {
+      "layer": "lace-date",
+      "asset": "assets/heart.webp",
+      "depth": 6,
+      "entrance": "translateY 65px to rest",
+      "delay": "1.1s"
+    },
+    {
+      "layer": "flowers",
+      "asset": "assets/flowers.webp",
+      "depth": 10,
+      "entrance": "translateX 35px, translateY -15px, rotate 7deg to rest",
+      "delay": "1.3s",
+      "idle": "independent inner image rotates -1.5deg to 1.5deg over 9s, alternates",
+      "anchor": "55% 25%"
+    },
+    {
+      "layer": "wax-seal",
+      "asset": "assets/seal.webp",
+      "depth": 11,
+      "entrance": "fade, rotate 6deg, scale .96 to rest",
+      "delay": "1.6s"
+    }
+  ],
+  "coverSequence": [
+    "seal releases",
+    "lace flap folds upward",
+    "ivory paper rises: You are cordially invited",
+    "fade to black",
+    "fade into Keepsake hero"
+  ]
+}
