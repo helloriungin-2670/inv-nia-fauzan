@@ -15,7 +15,7 @@ export const wedding={
  rsvpEndpoint:''
 };
 export const photos=[
- {src:'assets/gallery-1.webp?v=20261218',alt:'Potret Mempelai Wanita — Nia Agusti Rini'},
- {src:'assets/gallery-2.webp?v=20261218',alt:'Potret Mempelai Pria — Fauzan Anwar'}
+ {src:'assets/gallery-1.webp?v=20261218b',alt:'Potret Mempelai Wanita — Nia Agusti Rini'},
+ {src:'assets/gallery-2.webp?v=20261218b',alt:'Potret Mempelai Pria — Fauzan Anwar'}
 ];
 export const sampleWishes=[];
