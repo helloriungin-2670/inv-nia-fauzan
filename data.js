@@ -1,6 +1,6 @@
 export const wedding={
- theme:'Wedding Embroidery',demo:true,
- url:'',
+ theme:'Wedding Embroidery',demo:false,
+ url:'https://nia-fauzan.riungin.my.id',
  bride:{nickname:'Nia',fullName:'Nia Agusti Rini',father:'H. Endang Supriady, S.Pd.',mother:'Hj. Suharti'},
  groom:{nickname:'Fauzan',fullName:'Fauzan Anwar',father:'H. Anwar Rahim (Alm.)',mother:'Hj. Ernawati'},
  date:'2027-01-16',start:'2027-01-16T09:00:00+07:00',end:'2027-01-16T17:00:00+07:00',
@@ -12,7 +12,7 @@ export const wedding={
   {bank:'Bank BSI',account:'7135758099',holder:'Nia Agusti Rini'},
   {bank:'Bank BRI',account:'157901008597506',holder:'Fauzan'}
  ],
- rsvpEndpoint:''
+ rsvpEndpoint:'https://script.google.com/macros/s/AKfycby1BI1TRJL4bwpLCW9r8fmQoOMAzL_KSVeBylNiLW74aZOmGKIU3NxnbGB_I0mtn8Zl/exec'
 };
 export const photos=[
  {src:'assets/gallery-1.webp?v=20261218c',alt:'Potret Fauzan Anwar duduk santai dalam setelan abu-abu'},
