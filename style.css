@@ -170,27 +170,27 @@
 
 
 /* ==========================================================================
-   NIA & FAUZAN — SOFT BLUE & WHITE THEME
+   NIA & FAUZAN — PASTEL POWDER BLUE & WHITE THEME
    ========================================================================== */
 :root {
-  --wine: #6285a8;
-  --wine-deep: #3f5f80;
-  --paper: #f7fafd;
+  --wine: #a7bad7;
+  --wine-deep: #3d5473;
+  --paper: #f9fbfe;
   --ivory: #ffffff;
-  --ink: #263646;
-  --sage: #7ea0c2;
-  --gold: #9ab5d1;
-  --line: #6285a84d;
+  --ink: #2b3c52;
+  --sage: #8da5c7;
+  --gold: #9ab0d0;
+  --line: #8fa6c75c;
 }
 
 body {
-  background: #e4edf6;
+  background: #edf2fa;
   color: var(--ink);
 }
 
 main {
   background: var(--paper);
-  box-shadow: 0 0 80px #3f5f801a;
+  box-shadow: 0 0 80px #3d547314;
 }
 
 .paper {
@@ -198,91 +198,112 @@ main {
 }
 
 .wine {
-  background: radial-gradient(ellipse at 50% 15%, #7598bb, #5a7da1 85%);
-  color: #f8fbff;
-  box-shadow: inset 0 20px 24px -14px #253d5642, inset 0 -20px 24px -14px #253d5642;
+  background: radial-gradient(ellipse at 50% 15%, #ccd9ec, #b0c2dd 85%);
+  color: #26374d;
+  box-shadow: inset 0 18px 22px -14px rgba(52, 74, 104, 0.22), inset 0 -18px 22px -14px rgba(52, 74, 104, 0.22);
 }
 
 .eyebrow {
-  color: var(--wine);
+  color: var(--wine-deep);
 }
 
 .wine .eyebrow {
-  color: #e2eef9;
+  color: #3f5675;
+}
+
+.wine h2,
+.wine h3 {
+  color: #24354b;
 }
 
 .flourish {
-  color: var(--gold);
+  color: var(--sage);
 }
 
 .outline-button {
-  border-color: #6285a866;
+  border-color: #6f88ab66;
   color: var(--wine-deep);
 }
 
 .outline-button > span {
-  border-color: #6285a842;
+  border-color: #6f88ab42;
 }
 
 .outline-button:hover {
-  background: var(--wine);
+  background: var(--wine-deep);
   color: #ffffff;
 }
 
 .wine .outline-button {
-  border-color: #ffffff7a;
-  color: #ffffff;
+  border-color: #3d547375;
+  color: #26374d;
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .wine .outline-button > span {
-  border-color: #ffffff52;
+  border-color: #3d54734d;
 }
 
 .wine .outline-button:hover {
-  background: #ffffff;
-  color: var(--wine-deep);
+  background: #3d5473;
+  color: #ffffff;
 }
 
-/* Cover (Soft Dusty Blue Envelope & Ivory Wax Seal) */
+/* Cover (Pastel Powder Blue Envelope & Ivory Wax Seal) */
 .cover {
-  background: var(--wine);
-  color: #f8fbff;
+  background: #b6c7e1;
+  color: #26374d;
 }
 
 .cover-paper {
   background:
-    radial-gradient(ellipse at 50% 24%, #82a4c675 0, transparent 72%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
-    var(--wine);
+    radial-gradient(ellipse at 50% 24%, rgba(255, 255, 255, 0.35) 0, transparent 72%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+    #b6c7e1;
   background-size: 100% 100%, auto, auto, auto;
   background-position: center;
   background-repeat: no-repeat, repeat, repeat, no-repeat;
 }
 
+.cover-heading,
+.open-invitation > span,
+.open-invitation small {
+  color: #26374d;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.55);
+}
+
+.cover-date {
+  opacity: .8;
+}
+
+.open-invitation small {
+  opacity: .88;
+}
+
 .cover-flap {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 6%, #000 38%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0, transparent 6%, #000 38%, #000 100%);
-  filter: drop-shadow(0 12px 18px #253d566b);
+  filter: drop-shadow(0 10px 16px rgba(54, 75, 105, 0.28));
 }
 
 .cover-bottom {
-  filter: drop-shadow(0 -2px 10px #253d5640);
+  filter: drop-shadow(0 -2px 10px rgba(54, 75, 105, 0.18));
 }
 
 .open-invitation > img {
-  filter: drop-shadow(0 8px 11px #253d5660);
+  filter: drop-shadow(0 8px 11px rgba(54, 75, 105, 0.26));
 }
 
 .cover-letter {
   background: #ffffff;
-  border-color: #b7cbe0;
+  border-color: #c2d1e7;
   color: var(--ink);
-  box-shadow: 0 12px 45px #253d5659;
+  box-shadow: 0 12px 45px rgba(43, 60, 82, 0.24);
 }
 
 .cover-letter::before {
-  border-color: #6285a84d;
+  border-color: #8fa6c755;
 }
 
 .letter-bow {
@@ -294,29 +315,29 @@ main {
 }
 
 .cover-skip {
-  border-color: #ffffff59;
-  background: #3f5f8085;
-  color: #ffffff;
+  border-color: #3d547359;
+  background: rgba(255, 255, 255, 0.72);
+  color: #26374d;
 }
 
-/* Keepsake (No Photo — Monogram Medallion Oval) */
+/* Keepsake */
 .masthead > span {
   color: var(--wine-deep);
 }
 
 .envelope-back {
-  background: linear-gradient(145deg, #7496b8, #486788);
+  background: linear-gradient(145deg, #c1d1e8, #8ea5c7);
 }
 
 .striped-card {
-  background: repeating-linear-gradient(90deg, #6285a8 0, #6285a8 9px, #ffffff 9px, #ffffff 17px);
-  box-shadow: 2px 8px 14px #26364626;
+  background: repeating-linear-gradient(90deg, #9fb4d3 0, #9fb4d3 9px, #ffffff 9px, #ffffff 17px);
+  box-shadow: 2px 8px 14px #2b3c5222;
 }
 
 .striped-card-inner {
-  border-color: #6285a8;
-  outline-color: #9bb6d2;
-  background: #fafcff;
+  border-color: #8da5c7;
+  outline-color: #b8cae3;
+  background: #fbfdff;
 }
 
 .striped-card p,
@@ -331,52 +352,11 @@ main {
 .keepsake-frame {
   left: 14%;
   width: 43%;
-  filter: drop-shadow(0 3px 6px #26364628);
+  filter: drop-shadow(0 3px 6px #2b3c5222);
 }
 
-.keepsake-monogram {
-  position: absolute;
-  left: 18%;
-  top: 19.5%;
-  width: 64%;
-  height: 63%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #ffffff, #e2edf7);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 22%;
-  color: var(--wine-deep);
-  z-index: 0;
-  text-align: center;
-}
-
-.keepsake-monogram > span {
-  font: 500 1.45cqw/1.2 var(--sans);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--wine);
-  margin-bottom: 1.4cqw;
-}
-
-.keepsake-monogram > strong {
-  font: 400 5.4cqw/1 var(--serif);
-  color: var(--wine-deep);
-  letter-spacing: .04em;
-}
-
-.keepsake-monogram i {
-  font-family: var(--script);
-  font-size: 4.5cqw;
-  margin: 0 2px;
-}
-
-.keepsake-monogram > em {
-  font-style: normal;
-  font-size: 2.3cqw;
-  color: var(--gold);
-  margin-top: 1cqw;
+.keepsake-frame .keepsake-photo {
+  object-position: 50% 30%;
 }
 
 .keepsake-rose {
@@ -390,7 +370,7 @@ main {
 }
 
 .envelope-front {
-  filter: drop-shadow(0 8px 6px #253d5628);
+  filter: drop-shadow(0 8px 6px rgba(54, 75, 105, 0.22));
 }
 
 .replay-button {
@@ -409,13 +389,13 @@ main {
   color: var(--wine-deep);
 }
 
-/* Quote (Photo-less Soft Blue Editorial Panel) */
+/* Quote (Photo-less Frosted Pastel Blue Editorial Panel) */
 .quote-section {
   min-height: 440px;
   display: grid;
   place-items: center;
   text-align: center;
-  color: #ffffff;
+  color: #24354b;
 }
 
 .quote-panel {
@@ -423,14 +403,14 @@ main {
   width: 100%;
   margin: 0 auto;
   padding: 46px 26px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  outline: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  outline: 1px solid rgba(255, 255, 255, 0.45);
   outline-offset: 7px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.38);
 }
 
 .quote-copy .eyebrow {
-  color: #e2eef9;
+  color: #3f5675;
   margin-bottom: 18px;
 }
 
@@ -438,26 +418,45 @@ main {
   font: 400 italic clamp(22px, 5vw, 31px)/1.52 var(--serif);
   margin: 14px auto 26px;
   max-width: 540px;
-  color: #ffffff;
+  color: #24354b;
 }
 
 .quote-copy .small-caps {
   font-size: 14px;
   letter-spacing: .08em;
-  color: #e9f2fb;
+  color: #3e5473;
 }
 
-/* Couple */
+/* Couple + Portrait Above Each Name */
 .stitch-border {
-  border-color: #6285a852;
+  border-color: #8fa6c752;
 }
 
 .stitch-border::after {
-  border-color: #9ab5d170;
+  border-color: #b4c6df70;
 }
 
 .couple-section .section-heading h2 {
   color: var(--wine-deep);
+}
+
+.person-photo {
+  width: 196px;
+  max-width: 62vw;
+  aspect-ratio: 3/4;
+  margin: 0 auto 20px;
+  padding: 6px;
+  border: 1px solid #8fa6c770;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(43, 60, 82, 0.09);
+  overflow: hidden;
+}
+
+.person-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
 }
 
 .person .script,
@@ -469,38 +468,58 @@ main {
   color: var(--ink);
 }
 
-/* Our Story — 5 Chapters on Soft Blue */
+/* Our Story — 5 Chapters on Pastel Powder Blue */
 .story-timeline {
   max-width: 520px;
-  border-left-color: #ffffff4d;
+  border-left-color: rgba(255, 255, 255, 0.72);
 }
 
 .story-item::before {
-  border-color: #ffffffd9;
-  background: var(--wine);
+  border-color: #3d5473;
+  background: #ffffff;
 }
 
 .story-date {
-  color: #e2eef9;
-  opacity: .92;
+  color: #3f5675;
+  opacity: .95;
+  font-weight: 500;
 }
 
 .story-item h3 {
-  color: #ffffff;
+  color: #24354b;
 }
 
 .story-item p {
-  opacity: .93;
-  color: #f4f9fe;
+  opacity: .94;
+  color: #2b3c52;
 }
 
 .story-item p + p {
   margin-top: 10px;
 }
 
-/* Countdown & Event */
+/* Countdown (+ Seated Couple Photo) & Event */
 .countdown-section h2 {
   color: var(--wine-deep);
+}
+
+.countdown-photo {
+  max-width: 280px;
+  width: 76%;
+  aspect-ratio: 4/5;
+  margin: 26px auto 12px;
+  padding: 7px;
+  border: 1px solid #8fa6c770;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(43, 60, 82, 0.1);
+  overflow: hidden;
+}
+
+.countdown-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 
 .countdown strong {
@@ -509,16 +528,16 @@ main {
 
 .countdown span,
 .countdown > i {
-  color: var(--wine);
+  color: #5d7698;
 }
 
 .event-card {
-  background: repeating-linear-gradient(90deg, #6285a8 0, #6285a8 7px, #ffffff 7px, #ffffff 15px);
+  background: repeating-linear-gradient(90deg, #9fb4d3 0, #9fb4d3 7px, #ffffff 7px, #ffffff 15px);
 }
 
 .event-card-inner {
   background: var(--paper);
-  border-color: var(--wine);
+  border-color: #8da5c7;
   outline-color: var(--paper);
 }
 
@@ -553,91 +572,157 @@ main {
   color: var(--wine-deep);
 }
 
-/* Gallery: 2-Card Editorial Portrait Showcase */
-.gallery-duo {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 660px;
-  margin: 0 auto;
-}
-
-.duo-card {
-  margin: 0;
-  text-align: center;
-}
-
-.gallery-photo.duo-frame {
-  width: 100%;
-  aspect-ratio: 2/3;
-  grid-column: auto;
-  border-radius: 999px 999px 8px 8px;
+/* Gallery: 2-row scroll-triggered counter-walking rectangular showcase (like inv-hani-hakim) */
+.gallery-section {
+  padding-inline: 0;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  padding: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  display: block;
-  cursor: pointer;
 }
 
-.gallery-photo.duo-frame::after {
+.gallery-section .section-heading {
+  padding-inline: 28px;
+}
+
+.gallery-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.gallery-row {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .95s cubic-bezier(.22, 1, .36, 1), transform 1.05s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+
+.gallery-row--left {
+  transform: translate3d(-48px, 0, 0);
+}
+
+.gallery-row--right {
+  transform: translate3d(48px, 0, 0);
+  transition-delay: .12s;
+}
+
+#galeri[data-gallery-entered="true"] .gallery-row {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.gallery-row-shell {
+  will-change: transform;
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+  gap: 12px;
+  padding-right: 12px;
+  will-change: transform;
+}
+
+.gallery-row--left .gallery-track {
+  animation: galleryWalkRight 54s linear infinite paused;
+}
+
+.gallery-row--right .gallery-track {
+  animation: galleryWalkLeft 50s linear infinite paused;
+}
+
+#galeri[data-gallery-active="true"]:not(.is-paused) .gallery-track {
+  animation-play-state: running;
+}
+
+.gallery-row:hover .gallery-track,
+.gallery-row:focus-within .gallery-track {
+  animation-play-state: paused;
+}
+
+@keyframes galleryWalkRight {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes galleryWalkLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.gallery-marquee .gallery-photo,
+.gallery-marquee .gallery-photo:first-child,
+.gallery-marquee .gallery-photo:nth-child(2),
+.gallery-marquee .gallery-photo:nth-child(3) {
+  grid-column: auto;
+  flex: 0 0 auto;
+  width: clamp(148px, 40vw, 202px);
+  aspect-ratio: 4/5;
+  margin: 0;
+  border-radius: 0;
+  transform: none;
+  background: #ffffff;
+}
+
+.gallery-marquee .gallery-row--right .gallery-photo {
+  border-radius: 0;
+}
+
+.gallery-marquee .gallery-photo::after {
   content: none;
+  display: none;
 }
 
-.gallery-photo.duo-frame img {
-  border-radius: 999px 999px 4px 4px;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(var(--img-scale, 1));
-  transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+.gallery-marquee .gallery-photo img {
+  transform: none;
+  object-position: 50% 48%;
+  transition: transform .8s cubic-bezier(.16, 1, .3, 1);
 }
 
-.duo-frame--bride img {
-  --img-scale: 1.14;
-  transform-origin: 50% 82%;
-  object-position: 50% 78%;
-}
-
-.duo-frame--groom img {
-  --img-scale: 1.24;
-  transform-origin: 50% 85%;
-  object-position: 50% 84%;
-}
-
-.gallery-photo.duo-frame:hover img {
-  transform: scale(calc(var(--img-scale, 1) * 1.03));
-}
-
-.duo-card figcaption {
-  margin-top: 14px;
-  display: grid;
-  gap: 3px;
-}
-
-.duo-card figcaption span {
-  font: 400 8.5px/1.4 var(--sans);
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: #e2eef9;
-}
-
-.duo-card figcaption strong {
-  font: 500 clamp(16px, 3vw, 20px)/1.3 var(--serif);
-  color: #ffffff;
+.gallery-marquee .gallery-photo:hover img {
+  transform: scale(1.04);
 }
 
 @media (min-width: 700px) {
-  .gallery-duo {
-    gap: 28px;
+  .gallery-section {
+    padding-inline: 0;
+    padding-bottom: 108px;
+  }
+  .gallery-marquee {
+    gap: 18px;
+  }
+  .gallery-track {
+    gap: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-row {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    overflow-x: auto;
+    padding-inline: 24px;
+  }
+  .gallery-row-shell {
+    transform: none !important;
+  }
+  .gallery-track {
+    animation: none !important;
+    padding-right: 0;
+  }
+  .gallery-clone {
+    display: none;
   }
 }
 
 /* Dress Code — 4 Light Swatches with Clear Soft-Blue Rings */
 .dress-frame {
-  border-color: #6285a85c;
-  outline-color: #6285a842;
-  background: #ffffffcc;
+  border-color: #8fa6c75c;
+  outline-color: #8fa6c742;
+  background: #ffffffd9;
 }
 
 .dress-frame > .script {
@@ -673,19 +758,19 @@ main {
   font: 500 9.5px/1.25 var(--sans);
   letter-spacing: .11em;
   text-transform: uppercase;
-  outline: 1px solid #6285a86e;
+  outline: 1px solid #6f88ab6e;
   outline-offset: 4px;
-  border: 1px solid #6285a84f;
-  box-shadow: 0 6px 16px #26364614;
+  border: 1px solid #6f88ab4f;
+  box-shadow: 0 6px 16px #2b3c5214;
 }
 
-/* Wedding Gift */
+/* Wedding Gift (Frosted White Cards on Pastel Blue) */
 .gift-section {
   padding-bottom: 76px;
 }
 
 .gift-flower.reveal.is-visible {
-  opacity: .5;
+  opacity: .62;
 }
 
 .bank-cards {
@@ -700,24 +785,25 @@ main {
 
 .gift-section .bank-details {
   padding: 32px 22px;
-  border: 1px solid #ffffff47;
-  outline: 1px solid #ffffff24;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  outline: 1px solid rgba(255, 255, 255, 0.45);
   outline-offset: -6px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.38);
 }
 
 .gift-section .bank-details .eyebrow {
-  color: #e2eef9;
+  color: #3f5675;
   font-size: 9.5px;
   letter-spacing: .2em;
   margin-bottom: 12px;
+  font-weight: 500;
 }
 
 .gift-section .bank-details strong {
   display: block;
   font: 500 clamp(22px, 5.8vw, 30px)/1.25 var(--serif);
   letter-spacing: .06em;
-  color: #ffffff;
+  color: #24354b;
 }
 
 .gift-section .bank-details > p:not(.eyebrow) {
@@ -725,12 +811,12 @@ main {
   line-height: 1.6;
   margin: 10px 0 18px;
   font-weight: 400;
-  color: #f4f9fe;
+  color: #2b3c52;
 }
 
 .gift-section .flourish {
   margin: 44px auto 0;
-  color: #e2eef9;
+  color: #3f5675;
 }
 
 @media (min-width: 700px) {
@@ -743,9 +829,9 @@ main {
 
 /* RSVP & Wishes */
 .rsvp-stationery {
-  border-color: #6285a866;
-  outline-color: #6285a833;
-  background: #ffffffeb;
+  border-color: #8fa6c766;
+  outline-color: #8fa6c733;
+  background: #ffffffef;
 }
 
 .rsvp-monogram {
@@ -759,20 +845,20 @@ form textarea::placeholder {
 
 .attendance-options input:checked + span {
   color: #ffffff;
-  background: var(--wine);
-  border-color: var(--wine);
+  background: var(--wine-deep);
+  border-color: var(--wine-deep);
 }
 
 .filled-button {
-  background: var(--wine);
-  border-color: var(--wine);
+  background: var(--wine-deep);
+  border-color: var(--wine-deep);
   color: #ffffff;
   transition: background .25s ease, border-color .25s ease;
 }
 
 .filled-button:hover {
-  background: var(--wine-deep);
-  border-color: var(--wine-deep);
+  background: #2c405b;
+  border-color: #2c405b;
 }
 
 .rsvp-success > span,
@@ -790,8 +876,19 @@ form textarea::placeholder {
 }
 
 /* Footer, Smooth Lightbox, Toast & Music Toggle */
+.thankyou-section {
+  color: #26374d;
+}
+
 .thankyou-section h2 {
-  color: #ffffff;
+  color: #24354b;
+}
+
+.thankyou-section .footer-date,
+.thankyou-section > .text-link,
+.footer-credit {
+  color: #384e6b;
+  opacity: .85;
 }
 
 #photo-dialog {
@@ -804,7 +901,7 @@ form textarea::placeholder {
 }
 
 #photo-dialog[open]::backdrop {
-  background: #1b2c3de6;
+  background: rgba(34, 49, 70, 0.84);
   animation: backdropIn .26s ease;
 }
 
@@ -839,10 +936,10 @@ form textarea::placeholder {
 }
 
 .music-toggle {
-  border: 1px solid #6285a84d;
-  background: rgba(247, 250, 253, 0.94);
+  border: 1px solid #8fa6c75c;
+  background: rgba(249, 251, 254, 0.94);
   color: var(--wine-deep);
-  box-shadow: 0 8px 24px rgba(38, 54, 70, 0.2);
+  box-shadow: 0 8px 24px rgba(43, 60, 82, 0.18);
 }
 
 .music-toggle:hover {

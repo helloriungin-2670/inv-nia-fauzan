@@ -15,7 +15,15 @@ export const wedding={
  rsvpEndpoint:''
 };
 export const photos=[
- {src:'assets/gallery-1.webp?v=20261218b',alt:'Potret Mempelai Wanita — Nia Agusti Rini'},
- {src:'assets/gallery-2.webp?v=20261218b',alt:'Potret Mempelai Pria — Fauzan Anwar'}
+ {src:'assets/gallery-1.webp?v=20261218c',alt:'Potret Fauzan Anwar duduk santai dalam setelan abu-abu'},
+ {src:'assets/gallery-2.webp?v=20261218c',alt:'Nia dan Fauzan berdiri berdampingan di studio putih'},
+ {src:'assets/gallery-3.webp?v=20261218c',alt:'Potret klasik Nia dan Fauzan dengan permainan cahaya studio'},
+ {src:'assets/gallery-4.webp?v=20261218c',alt:'Nia dan Fauzan berdiri bergandengan tangan dengan bunga'},
+ {src:'assets/gallery-5.webp?v=20261218c',alt:'Potret lembut Nia Agusti Rini duduk dikelilingi bunga putih'},
+ {src:'assets/gallery-6.webp?v=20261218c',alt:'Fauzan duduk dengan Nia berdiri di sisi kiri'},
+ {src:'assets/gallery-7.webp?v=20261218c',alt:'Nia dan Fauzan memegang buket calla lily putih'},
+ {src:'assets/gallery-8.webp?v=20261218c',alt:'Momen hangat Nia dan Fauzan dengan sorotan cahaya lembut'},
+ {src:'assets/gallery-9.webp?v=20261218c',alt:'Potret anggun Nia Agusti Rini dalam balutan gaun biru lembut'},
+ {src:'assets/gallery-10.webp?v=20261218c',alt:'Potret penuh kehangatan Nia Agusti Rini dan Fauzan Anwar'}
 ];
 export const sampleWishes=[];

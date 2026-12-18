@@ -1,4 +1,4 @@
-import {wedding,photos,sampleWishes} from './data.js?v=20261218b';
+import {wedding,photos,sampleWishes} from './data.js?v=20261218c';
 import './scroll-motion.js?v=20261218';
 const $=selector=>document.querySelector(selector);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -144,6 +144,7 @@ document.querySelectorAll('.copy-account,#copy-account').forEach(btn=>{
  });
 });
 
+const gallerySection=$('#galeri');
 let photoSwapToken=0;
 async function showPhoto(index){
  lightboxIndex=(index+photos.length)%photos.length;
@@ -158,11 +159,42 @@ async function showPhoto(index){
  lb.alt=item.alt;
  requestAnimationFrame(()=>{if(token===photoSwapToken)lb.classList.remove('is-swapping')});
 }
-document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{lastPhotoTrigger=button;showPhoto(Number(button.dataset.photo));$('#photo-dialog').showModal()}));
-function closePhoto(){$('#photo-dialog').close();lastPhotoTrigger?.focus({preventScroll:true})}
+document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{lastPhotoTrigger=button;showPhoto(Number(button.dataset.photo));gallerySection?.classList.add('is-paused');$('#photo-dialog').showModal()}));
+function closePhoto(){$('#photo-dialog').close();gallerySection?.classList.remove('is-paused');lastPhotoTrigger?.focus({preventScroll:true})}
 $('#close-photo').addEventListener('click',closePhoto);$('#prev-photo').addEventListener('click',()=>showPhoto(lightboxIndex-1));$('#next-photo').addEventListener('click',()=>showPhoto(lightboxIndex+1));
 $('#photo-dialog').addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();showPhoto(lightboxIndex-1)}if(event.key==='ArrowRight'){event.preventDefault();showPhoto(lightboxIndex+1)}});
-$('#photo-dialog').addEventListener('close',()=>{lastPhotoTrigger?.focus({preventScroll:true})});
+$('#photo-dialog').addEventListener('close',()=>{gallerySection?.classList.remove('is-paused');lastPhotoTrigger?.focus({preventScroll:true})});
+
+if(gallerySection){
+ const leftShell=gallerySection.querySelector('.gallery-row--left .gallery-row-shell');
+ const rightShell=gallerySection.querySelector('.gallery-row--right .gallery-row-shell');
+ let galleryVisible=false,driftRaf=0;
+ const applyGalleryDrift=()=>{
+  driftRaf=0;
+  if(!galleryVisible||reduced||!leftShell||!rightShell)return;
+  const r=gallerySection.getBoundingClientRect();
+  const vh=innerHeight||800;
+  const progress=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));
+  const shift=(progress-0.5)*32;
+  leftShell.style.transform=`translate3d(${shift.toFixed(1)}px,0,0)`;
+  rightShell.style.transform=`translate3d(${(-shift).toFixed(1)}px,0,0)`;
+ };
+ const scheduleDrift=()=>{if(!driftRaf&&galleryVisible&&!reduced)driftRaf=requestAnimationFrame(applyGalleryDrift)};
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    galleryVisible=entry.isIntersecting;
+    if(entry.isIntersecting)gallerySection.dataset.galleryEntered='true';
+    gallerySection.dataset.galleryActive=String(entry.isIntersecting);
+    scheduleDrift();
+   }
+  },{threshold:.08}).observe(gallerySection);
+  addEventListener('scroll',scheduleDrift,{passive:true});
+ }else{
+  gallerySection.dataset.galleryEntered='true';
+  gallerySection.dataset.galleryActive='true';
+ }
+}
 
 function syncAttendance(){const attending=$('input[name="attendance"]:checked').value==='yes';$('#guest-count-field').hidden=!attending;$('#guest-count').disabled=!attending}
 document.querySelectorAll('input[name="attendance"]').forEach(input=>input.addEventListener('change',syncAttendance));
