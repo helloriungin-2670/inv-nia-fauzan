@@ -251,19 +251,12 @@ main {
 
 /* Cover (Pastel Powder Blue Envelope & Ivory Wax Seal) */
 .cover {
-  background: #b6c7e1;
+  background: #9bacc8;
   color: #26374d;
 }
 
 .cover-paper {
-  background:
-    radial-gradient(ellipse at 50% 24%, rgba(255, 255, 255, 0.35) 0, transparent 72%),
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
-    #b6c7e1;
-  background-size: 100% 100%, auto, auto, auto;
-  background-position: center;
-  background-repeat: no-repeat, repeat, repeat, no-repeat;
+  background: linear-gradient(180deg, #97a8c5 0%, #9bacc8 45%, #94a6c2 100%);
 }
 
 .cover-heading,
@@ -278,12 +271,38 @@ main {
 }
 
 .open-invitation small {
-  opacity: .88;
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.05em;
+  margin-top: 16px;
+  opacity: 0.92;
+}
+
+#cover-guest {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 5vw, 25px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: #24354b;
+}
+
+@media (max-height: 650px) {
+  .open-invitation small {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  #cover-guest {
+    font-size: 18px;
+  }
 }
 
 .cover-flap {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 6%, #000 38%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, transparent 6%, #000 38%, #000 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 9.5%, #000 28%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 9.5%, #000 28%, #000 100%);
   filter: drop-shadow(0 10px 16px rgba(54, 75, 105, 0.28));
 }
 
