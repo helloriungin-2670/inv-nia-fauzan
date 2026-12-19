@@ -1,4 +1,4 @@
-import {wedding,photos,sampleWishes} from './data.js?v=20261218g';
+import {wedding,photos,sampleWishes} from './data.js?v=20261219';
 import './scroll-motion.js?v=20261218';
 const $=selector=>document.querySelector(selector);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,14 +19,40 @@ function preloadPhoto(src){
  return promise;
 }
 
-const bgAudio=new Audio('./assets/wedding-music.mp3?v=20261218');
-bgAudio.loop=true;bgAudio.volume=0.5;bgAudio.preload='metadata';
-let musicStarted=false,musicUserPaused=false,musicAutoPaused=false;
+const bgAudio=new Audio('./assets/wedding-music.mp3?v=20261219');
+bgAudio.loop=true;bgAudio.volume=0.5;bgAudio.preload='auto';bgAudio.setAttribute('playsinline','');
+let musicStarted=false,musicUserPaused=false,musicAutoPaused=false,unlockBound=false;
 function syncMusicButton(){if(!musicToggle)return;const playing=!bgAudio.paused&&!bgAudio.muted;musicToggle.hidden=!musicStarted;musicToggle.setAttribute('aria-pressed',String(playing));musicToggle.setAttribute('aria-label',playing?'Matikan musik':'Aktifkan musik');musicToggle.textContent=playing?'♪':'✕'}
 function isWindowUnfocused(){return document.hidden||(typeof document.hasFocus==='function'&&!document.hasFocus())}
 function pauseMusicForUnfocus(){if(!bgAudio.paused){musicAutoPaused=!musicUserPaused&&!bgAudio.muted;bgAudio.pause()}}
 function resumeMusicOnFocus(){if(!musicStarted||musicUserPaused||!musicAutoPaused||isWindowUnfocused())return;musicAutoPaused=false;if(bgAudio.paused&&!bgAudio.muted){const p=bgAudio.play();if(p&&p.catch)p.catch(()=>{})}}
-function startMusic(){if(musicStarted)return;musicStarted=true;musicUserPaused=false;musicAutoPaused=false;bgAudio.muted=false;syncMusicButton();if(isWindowUnfocused()){musicAutoPaused=true;return}const p=bgAudio.play();if(p&&p.then){p.then(()=>{if(isWindowUnfocused()){musicAutoPaused=!musicUserPaused&&!bgAudio.muted;bgAudio.pause()}}).catch(()=>{})}}
+function bindAudioUnlock(){
+ if(unlockBound)return;
+ unlockBound=true;
+ const retry=()=>{unlockBound=false;if(isOpen&&!musicUserPaused&&bgAudio.paused)startMusic(true)};
+ window.addEventListener('pointerdown',retry,{once:true,passive:true});
+ window.addEventListener('click',retry,{once:true,passive:true});
+}
+function startMusic(fromUserGesture=false){
+ if(musicUserPaused&&!fromUserGesture)return;
+ musicUserPaused=false;
+ musicAutoPaused=false;
+ bgAudio.muted=false;
+ if(!bgAudio.paused){musicStarted=true;syncMusicButton();return}
+ musicStarted=true;
+ syncMusicButton();
+ const p=bgAudio.play();
+ if(p&&p.then){
+  p.then(()=>{
+   musicStarted=true;
+   syncMusicButton();
+  }).catch(()=>{
+   musicStarted=false;
+   syncMusicButton();
+   bindAudioUnlock();
+  });
+ }
+}
 bgAudio.addEventListener('play',syncMusicButton);
 bgAudio.addEventListener('pause',syncMusicButton);
 window.addEventListener('blur',()=>{if(document.activeElement&&document.activeElement.tagName==='IFRAME')return;pauseMusicForUnfocus()});
@@ -67,8 +93,7 @@ async function revealInvitation(immediate=false){
 }
 let openStartTime=0;
 async function openInvitation(){
- if(isOpen)return;isOpen=true;openStartTime=Date.now();const run=++openingRun;
- startMusic();
+ if(isOpen)return;startMusic(true);isOpen=true;openStartTime=Date.now();const run=++openingRun;
  $('#open-invitation').disabled=true;cover.classList.add('is-opening');cover.dataset.phase='opening';
  if(reduced){revealInvitation(true);return}
  $('#skip-opening').hidden=false;
@@ -89,7 +114,7 @@ function handleCoverTap(e){
  }
 }
 cover.addEventListener('click',handleCoverTap);
-$('#skip-opening').addEventListener('click',e=>{e.stopPropagation();startMusic();openingRun++;cover.classList.add('is-fading-black');revealInvitation(true)});
+$('#skip-opening').addEventListener('click',e=>{e.stopPropagation();startMusic(true);openingRun++;cover.classList.add('is-fading-black');revealInvitation(true)});
 $('#replay-keepsake').addEventListener('click',()=>{if(reduced)return;scene.classList.add('is-resetting');scene.classList.remove('is-revealed');requestAnimationFrame(()=>requestAnimationFrame(()=>{scene.classList.remove('is-resetting');scene.classList.add('is-revealed')}))});
 
 function updateCountdown(){const diff=Math.max(0,new Date(wedding.start).getTime()-Date.now()),seconds=Math.floor(diff/1000);const values={days:Math.floor(seconds/86400),hours:Math.floor(seconds/3600)%24,minutes:Math.floor(seconds/60)%60,seconds:seconds%60};Object.entries(values).forEach(([key,value])=>$('#count-'+key).textContent=String(value).padStart(2,'0'))}
