@@ -24,6 +24,10 @@ export const photos=[
  {src:'assets/gallery-7.webp?v=20261219',alt:'Nia dan Fauzan memegang buket calla lily putih'},
  {src:'assets/gallery-8.webp?v=20261219',alt:'Momen hangat Nia dan Fauzan dengan sorotan cahaya lembut'},
  {src:'assets/gallery-9.webp?v=20261219',alt:'Potret anggun Nia Agusti Rini dalam balutan gaun biru lembut'},
- {src:'assets/gallery-10.webp?v=20261218c',alt:'Potret penuh kehangatan Nia Agusti Rini dan Fauzan Anwar'}
+ {src:'assets/gallery-10.webp?v=20261218c',alt:'Potret penuh kehangatan Nia Agusti Rini dan Fauzan Anwar'},
+ {src:'assets/gallery-11.webp?v=20261219h',alt:'Potret berdiri Nia Agusti Rini dan Fauzan Anwar di studio putih'},
+ {src:'assets/gallery-12.webp?v=20261219h',alt:'Potret penuh Nia Agusti Rini dalam gaun biru pastel'},
+ {src:'assets/gallery-13.webp?v=20261219h',alt:'Potret penuh Fauzan Anwar dengan setelan abu-abu dan kursi klasik'},
+ {src:'assets/gallery-14.webp?v=20261219h',alt:'Nia Agusti Rini dan Fauzan Anwar duduk berdampingan dikelilingi bunga putih'}
 ];
 export const sampleWishes=[];

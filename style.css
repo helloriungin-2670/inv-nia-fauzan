@@ -640,11 +640,11 @@ main {
 }
 
 .gallery-row--left .gallery-track {
-  animation: galleryWalkRight 54s linear infinite paused;
+  animation: galleryWalkRight 70s linear infinite paused;
 }
 
 .gallery-row--right .gallery-track {
-  animation: galleryWalkLeft 50s linear infinite paused;
+  animation: galleryWalkLeft 64s linear infinite paused;
 }
 
 #galeri[data-gallery-active="true"]:not(.is-paused) .gallery-track {
