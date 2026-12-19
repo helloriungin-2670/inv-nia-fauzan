@@ -1,5 +1,5 @@
 import {wedding,photos,sampleWishes} from './data.js?v=20261219';
-import './scroll-motion.js?v=20261218';
+import './scroll-motion.js?v=20261219b';
 const $=selector=>document.querySelector(selector);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cover=$('#cover'),main=$('#invitation'),scene=$('#keepsake-scene'),musicToggle=$('#music-toggle');
@@ -18,8 +18,19 @@ function preloadPhoto(src){
  preloadedPhotos.set(src,promise);
  return promise;
 }
+// Legacy WebView fallback: swap .webp -> .png only for the 7 ornaments if WebP decode fails
+const ORNAMENT_PNG_FALLBACK=/assets\/(envelope|flap|seal|frame|rose|heart|flowers)\.webp(?:\?|$)/i;
+document.addEventListener('error',event=>{
+ const el=event.target;
+ if(!el||el.tagName!=='IMG'||el.dataset.pngFallbackTried)return;
+ const src=el.getAttribute('src')||'';
+ if(ORNAMENT_PNG_FALLBACK.test(src)){
+  el.dataset.pngFallbackTried='1';
+  el.src=src.replace(/\.webp(\?|$)/i,'.png$1');
+ }
+},true);
 
-const bgAudio=new Audio('./assets/wedding-music.mp3?v=20261219');
+const bgAudio=new Audio('./assets/wedding-music.mp3?v=20261219d');
 bgAudio.loop=true;bgAudio.volume=0.5;bgAudio.preload='auto';bgAudio.setAttribute('playsinline','');
 let musicStarted=false,musicUserPaused=false,musicAutoPaused=false,unlockBound=false;
 function syncMusicButton(){if(!musicToggle)return;const playing=!bgAudio.paused&&!bgAudio.muted;musicToggle.hidden=!musicStarted;musicToggle.setAttribute('aria-pressed',String(playing));musicToggle.setAttribute('aria-label',playing?'Matikan musik':'Aktifkan musik');musicToggle.textContent=playing?'♪':'✕'}
@@ -30,6 +41,7 @@ function bindAudioUnlock(){
  if(unlockBound)return;
  unlockBound=true;
  const retry=()=>{unlockBound=false;if(isOpen&&!musicUserPaused&&bgAudio.paused)startMusic(true)};
+ window.addEventListener('touchstart',retry,{once:true,passive:true});
  window.addEventListener('pointerdown',retry,{once:true,passive:true});
  window.addEventListener('click',retry,{once:true,passive:true});
 }
@@ -83,13 +95,16 @@ let openingRun=0,hasRevealed=false;
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function revealInvitation(immediate=false){
  if(hasRevealed)return;hasRevealed=true;
- main.inert=false;main.removeAttribute('aria-hidden');main.tabIndex=-1;main.focus({preventScroll:true});
+ main.inert=false;main.removeAttribute('inert');main.removeAttribute('aria-hidden');main.tabIndex=-1;main.focus({preventScroll:true});
  document.body.classList.remove('is-closed');cover.classList.add('is-open');cover.dataset.phase='hero';
  $('#skip-opening').hidden=true;
  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
  setTimeout(()=>{cover.hidden=true},immediate||reduced?20:800);
- requestAnimationFrame(()=>{scene.classList.add('is-revealed')});
- setTimeout(()=>{photos.forEach(p=>preloadPhoto(p.src))},450);
+ requestAnimationFrame(()=>{scene.classList.add('is-revealed');checkGalleryInView()});
+ setTimeout(()=>{
+  ['assets/frame.webp','assets/rose.webp','assets/heart.webp','assets/flowers.webp'].forEach(preloadPhoto);
+  photos.forEach(p=>preloadPhoto(p.src));
+ },450);
 }
 let openStartTime=0;
 async function openInvitation(){
@@ -184,12 +199,29 @@ async function showPhoto(index){
  lb.alt=item.alt;
  requestAnimationFrame(()=>{if(token===photoSwapToken)lb.classList.remove('is-swapping')});
 }
-document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{lastPhotoTrigger=button;showPhoto(Number(button.dataset.photo));gallerySection?.classList.add('is-paused');$('#photo-dialog').showModal()}));
-function closePhoto(){$('#photo-dialog').close();gallerySection?.classList.remove('is-paused');lastPhotoTrigger?.focus({preventScroll:true})}
+const photoDialog=$('#photo-dialog');
+function openPhotoDialog(){
+ if(typeof photoDialog.showModal==='function'){
+  try{if(!photoDialog.open)photoDialog.showModal();return}catch{}
+ }
+ photoDialog.setAttribute('open','');
+ photoDialog.classList.add('dialog-fallback');
+}
+function closePhoto(){
+ if(typeof photoDialog.close==='function'&&photoDialog.open){
+  try{photoDialog.close()}catch{}
+ }
+ photoDialog.removeAttribute('open');
+ photoDialog.classList.remove('dialog-fallback');
+ gallerySection?.classList.remove('is-paused');
+ lastPhotoTrigger?.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{lastPhotoTrigger=button;showPhoto(Number(button.dataset.photo));gallerySection?.classList.add('is-paused');openPhotoDialog()}));
 $('#close-photo').addEventListener('click',closePhoto);$('#prev-photo').addEventListener('click',()=>showPhoto(lightboxIndex-1));$('#next-photo').addEventListener('click',()=>showPhoto(lightboxIndex+1));
-$('#photo-dialog').addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();showPhoto(lightboxIndex-1)}if(event.key==='ArrowRight'){event.preventDefault();showPhoto(lightboxIndex+1)}});
-$('#photo-dialog').addEventListener('close',()=>{gallerySection?.classList.remove('is-paused');lastPhotoTrigger?.focus({preventScroll:true})});
+photoDialog.addEventListener('keydown',event=>{if(event.key==='Escape'){closePhoto()}if(event.key==='ArrowLeft'){event.preventDefault();showPhoto(lightboxIndex-1)}if(event.key==='ArrowRight'){event.preventDefault();showPhoto(lightboxIndex+1)}});
+photoDialog.addEventListener('close',()=>{photoDialog.classList.remove('dialog-fallback');gallerySection?.classList.remove('is-paused');lastPhotoTrigger?.focus({preventScroll:true})});
 
+let checkGalleryInView=()=>{};
 if(gallerySection){
  const leftShell=gallerySection.querySelector('.gallery-row--left .gallery-row-shell');
  const rightShell=gallerySection.querySelector('.gallery-row--right .gallery-row-shell');
@@ -205,6 +237,15 @@ if(gallerySection){
   rightShell.style.transform=`translate3d(${(-shift).toFixed(1)}px,0,0)`;
  };
  const scheduleDrift=()=>{if(!driftRaf&&galleryVisible&&!reduced)driftRaf=requestAnimationFrame(applyGalleryDrift)};
+ checkGalleryInView=()=>{
+  const r=gallerySection.getBoundingClientRect();
+  const vh=window.innerHeight||document.documentElement.clientHeight||800;
+  const inView=r.top<vh+40&&r.bottom>-40;
+  galleryVisible=inView;
+  if(inView)gallerySection.dataset.galleryEntered='true';
+  gallerySection.dataset.galleryActive=String(inView);
+  if(inView)scheduleDrift();
+ };
  if('IntersectionObserver' in window){
   new IntersectionObserver(entries=>{
    for(const entry of entries){
@@ -213,12 +254,14 @@ if(gallerySection){
     gallerySection.dataset.galleryActive=String(entry.isIntersecting);
     scheduleDrift();
    }
-  },{threshold:.08}).observe(gallerySection);
-  addEventListener('scroll',scheduleDrift,{passive:true});
+  },{threshold:.04}).observe(gallerySection);
+  addEventListener('scroll',()=>{checkGalleryInView();scheduleDrift()},{passive:true});
+  addEventListener('resize',checkGalleryInView,{passive:true});
  }else{
   gallerySection.dataset.galleryEntered='true';
   gallerySection.dataset.galleryActive='true';
  }
+ checkGalleryInView();
 }
 
 function syncAttendance(){const attending=$('input[name="attendance"]:checked').value==='yes';$('#guest-count-field').hidden=!attending;$('#guest-count').disabled=!attending}
@@ -269,7 +312,7 @@ function renderWishes(){
  const source=Array.isArray(remoteWishes)?remoteWishes:[...(savedResponse?.message?[savedResponse]:[]),...sampleWishes];
  const rows=source.filter(row=>row&&typeof row.message==='string'&&row.message.trim().length>0);
  const list=$('#wishes-list');
- list.replaceChildren();
+ list.innerHTML='';
  if(!rows.length){
   const empty=document.createElement('p');
   empty.className='wishes-empty';

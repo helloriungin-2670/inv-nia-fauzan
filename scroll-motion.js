@@ -114,11 +114,29 @@
     });
   }
 
+  function revealVisibleInViewport() {
+    if (!items.length) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const entering = [];
+    for (const el of items) {
+      if (el.dataset.sr !== 'out') continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 24 && r.bottom > -24) {
+        entering.push(el);
+      }
+    }
+    if (entering.length) revealBatch(entering);
+  }
+
+  let sweepTimer = 0;
+  let listenersBound = false;
+
   function setup() {
     if (observer) observer.disconnect();
     clearTimers();
+    if (sweepTimer) clearTimeout(sweepTimer);
 
-    const active = !reducedMotion.matches && !main.inert;
+    const active = !reducedMotion.matches && !main.hasAttribute('inert') && !main.inert;
     main.classList.add('sr-root');
     main.classList.toggle('sr-active', active);
 
@@ -164,9 +182,10 @@
         splitPopUnits(el);
       }
 
+      const hasTransform = Boolean(cs.transform && cs.transform !== 'none');
       const hasTranslate = Boolean(cs.translate && cs.translate !== 'none');
       const hasScale = Boolean(cs.scale && cs.scale !== 'none');
-      if (hasTranslate || hasScale) {
+      if (hasTransform || hasTranslate || hasScale) {
         el.dataset.srFade = 'true';
       } else if (el.matches(ASSET_SELECTOR)) {
         const dx = rect.left + rect.width / 2 - rootCenterX;
@@ -191,15 +210,8 @@
         const entering = [];
         for (const entry of entries) {
           const el = entry.target;
-          if (entry.isIntersecting) {
-            if (el.dataset.sr === 'out') entering.push(el);
-          } else if (
-            entry.boundingClientRect.top >= innerHeight + 60 &&
-            !el.matches(':focus-within') &&
-            !el.matches('input, select, textarea')
-          ) {
-            el.style.setProperty('--sr-delay', '0ms');
-            el.dataset.sr = 'out';
+          if (entry.isIntersecting && el.dataset.sr === 'out') {
+            entering.push(el);
           }
         }
         if (entering.length) requestAnimationFrame(() => revealBatch(entering));
@@ -208,10 +220,23 @@
     );
 
     items.forEach(el => observer.observe(el));
+    revealVisibleInViewport();
+    sweepTimer = setTimeout(revealVisibleInViewport, 350);
+
+    if (!listenersBound) {
+      listenersBound = true;
+      window.addEventListener('scroll', () => requestAnimationFrame(revealVisibleInViewport), { passive: true });
+      window.addEventListener('resize', () => requestAnimationFrame(revealVisibleInViewport), { passive: true });
+      window.addEventListener('load', () => requestAnimationFrame(revealVisibleInViewport), { once: true });
+    }
   }
 
-  new MutationObserver(setup).observe(main, { attributes: true, attributeFilter: ['inert'] });
-  reducedMotion.addEventListener('change', setup);
+  new MutationObserver(setup).observe(main, { attributes: true, attributeFilter: ['inert', 'aria-hidden'] });
+  if (typeof reducedMotion.addEventListener === 'function') {
+    reducedMotion.addEventListener('change', setup);
+  } else if (typeof reducedMotion.addListener === 'function') {
+    reducedMotion.addListener(setup);
+  }
   main.addEventListener('focusin', e => {
     const item = e.target.closest?.('.sr-item');
     if (item && item.dataset.sr === 'out') {

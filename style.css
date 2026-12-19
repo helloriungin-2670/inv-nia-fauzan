@@ -131,35 +131,31 @@
 .music-toggle:hover{transform:scale(1.06);background:#f7f1e6}
 .music-toggle[aria-pressed="false"]{opacity:.68}
 
-/* Smooth staggered scroll-reveal (GPU-composited via independent translate/scale) */
+/* Smooth staggered scroll-reveal (universal transform for Safari & Android WebView) */
 .sr-root.sr-active .sr-item[data-sr='out'] {
   opacity: 0;
-  will-change: opacity, translate, scale;
+  will-change: opacity, transform;
 }
 .sr-root.sr-active .sr-item[data-sr='out']:not([data-sr-fade='true']) {
-  translate: var(--sr-x, 0px) var(--sr-y, 18px);
-  scale: var(--sr-scale, 1);
+  transform: translate3d(var(--sr-x, 0px), var(--sr-y, 18px), 0) scale(var(--sr-scale, 1));
 }
 .sr-root.sr-active .sr-item[data-sr='in'] {
-  will-change: opacity, translate, scale;
+  will-change: opacity, transform;
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
-    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
-    scale 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
 }
 .sr-root.sr-active .sr-item[data-sr='out']:focus-within {
   opacity: 1;
   transition: none;
 }
 .sr-root.sr-active .sr-item[data-sr='out']:not([data-sr-fade='true']):focus-within {
-  translate: none;
-  scale: none;
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .sr-root .sr-item[data-sr='out'] {
     opacity: 1;
-    translate: none;
-    scale: 1;
+    transform: none;
     will-change: auto;
   }
   .sr-root .sr-item[data-sr='in'] {
@@ -655,9 +651,14 @@ main {
   animation-play-state: running;
 }
 
-.gallery-row:hover .gallery-track,
 .gallery-row:focus-within .gallery-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-row:hover .gallery-track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes galleryWalkRight {
@@ -1006,4 +1007,147 @@ form textarea::placeholder {
     transform: none !important;
     animation: none !important;
   }
+}
+
+/* ==========================================================================
+   CROSS-BROWSER HARDENING (iOS Safari, Android Chrome, Samsung, WebViews)
+   ========================================================================== */
+main {
+  overflow-x: hidden;
+  overflow: clip;
+}
+
+.cover {
+  -webkit-perspective: 1400px;
+}
+
+.cover-heading {
+  top: 27vh;
+  top: 27svh;
+}
+
+.cover-flap {
+  top: calc(60vh - min(110vw, 770px));
+  top: calc(60svh - min(110vw, 770px));
+  -webkit-backface-visibility: visible;
+  backface-visibility: visible;
+}
+
+.cover-bottom {
+  height: 120vh;
+  height: 120svh;
+  top: -10vh;
+  top: -10svh;
+}
+
+.open-invitation {
+  top: 49vh;
+  top: 49svh;
+}
+
+.cover-letter {
+  top: 24vh;
+  top: 24svh;
+  height: 48vh;
+  height: 48svh;
+}
+
+@media (min-width: 700px) {
+  .cover-heading {
+    top: 18vh;
+    top: 18svh;
+  }
+  .cover-letter {
+    top: 15vh;
+    top: 15svh;
+    height: 57vh;
+    height: 57svh;
+  }
+}
+
+@media (max-height: 650px) {
+  .cover-heading {
+    top: 23vh;
+    top: 23svh;
+  }
+  .cover-letter {
+    top: 16vh;
+    top: 16svh;
+    height: 59vh;
+    height: 59svh;
+  }
+}
+
+/* Container-query unit fallbacks (Safari < 16 / older Android WebView) */
+.striped-card p {
+  font-size: clamp(7px, 2.0vw, 13.5px);
+  font-size: 2.1cqw;
+}
+
+.card-names {
+  font-size: clamp(14px, 4.3vw, 29px);
+  font-size: 4.45cqw;
+}
+
+.card-names i {
+  font-size: clamp(13px, 4.1vw, 28px);
+  font-size: 4.5cqw;
+}
+
+.striped-card-inner > span {
+  font-size: clamp(4.5px, 1.05vw, 7.2px);
+  font-size: 1.12cqw;
+}
+
+.keepsake-heart > span {
+  font-size: clamp(15px, 4.6vw, 32px);
+  font-size: 4.9cqw;
+}
+
+/* GPU-composited stability for iOS Safari marquee & blur overlays */
+.gallery-track,
+.gallery-marquee .gallery-photo {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.music-toggle {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+#photo-dialog {
+  max-height: 95vh;
+  max-height: 95svh;
+}
+
+#photo-dialog > img {
+  max-height: 78vh;
+  max-height: 78svh;
+}
+
+#photo-dialog::backdrop {
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
+/* Fallback modal overlay for Safari < 15.4 without dialog.showModal() */
+#photo-dialog.dialog-fallback {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  z-index: 300;
+  display: block;
+  box-shadow: 0 0 0 100vmax rgba(34, 49, 70, 0.84);
+}
+
+/* Preserve natural aspect ratio when explicit width/height attributes are set */
+.cover-flap,
+.couple-rose,
+.event-flower,
+.gift-flower,
+.footer-seal {
+  height: auto;
 }
