@@ -1,8 +1,8 @@
 export const wedding={
  theme:'Wedding Embroidery',demo:false,
  url:'https://nia-fauzan.riungin.my.id',
- bride:{nickname:'Nia',fullName:'Nia Agusti Rini',father:'H. Endang Supriady, S.Pd.',mother:'Hj. Suharti'},
- groom:{nickname:'Fauzan',fullName:'Fauzan Anwar',father:'H. Anwar Rahim (Alm.)',mother:'Hj. Ernawati'},
+ bride:{nickname:'Nia',fullName:'Nia Agusti Rini',father:'Bapak H. Endang Supriady, S.Pd.',mother:'Ibu Hj. Suharti'},
+ groom:{nickname:'Fauzan',fullName:'Fauzan Anwar',father:'Bapak H. Anwar Rahim (Alm.)',mother:'Ibu Hj. Ernawati'},
  date:'2027-01-16',start:'2027-01-16T09:00:00+07:00',end:'2027-01-16T17:00:00+07:00',
  venue:'Kediaman Mempelai Wanita',
  address:'Dusun Margasalam RT 004/RW 006, Desa Karyamukti, Kec. Lemahabang, Kab. Karawang',
