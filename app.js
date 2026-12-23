@@ -472,11 +472,15 @@ $('#rsvp-form').addEventListener('submit',async event=>{
 
  if(!currentName){$('#guest-name').focus();return}
 
+ const officialName=(verifiedGuest?.name||'').trim();
+ const isNameChanged=Boolean(officialName&&currentName&&officialName.toLowerCase()!==currentName.toLowerCase());
+
  if(isPreviewMode&&!guestUid){
+  const noteInfo=isNameChanged?` (notes: "${currentName}")`:'';
   $('#success-name').textContent=currentName;
   $('#success-message').textContent=attending
-   ?`Mode pratinjau (${pax} Tamu): Kami sangat berbahagia dapat merayakan hari istimewa ini bersama Anda.`
-   :'Mode pratinjau: Terima kasih telah mengabarkan.';
+   ?`Mode pratinjau (${pax} Tamu)${noteInfo}: Kami sangat berbahagia dapat merayakan hari istimewa ini bersama Anda.`
+   :`Mode pratinjau${noteInfo}: Terima kasih telah mengabarkan.`;
   form.hidden=true;$('#rsvp-success').hidden=false;
   showToast('Mode pratinjau: gunakan link ?uid=... untuk mengirim RSVP.');
   return;
@@ -487,11 +491,12 @@ $('#rsvp-form').addEventListener('submit',async event=>{
 
  const payload={
   uid:guestUid,
-  name:currentName||verifiedGuest?.name||'',
+  name:officialName||currentName,
   deviceId,
   rsvpStatus:attending?'attending':'not_attending',
   pax,
-  rsvp_message:message
+  rsvp_message:message,
+  ...(isNameChanged?{notes:currentName}:{})
  };
 
  try{
